@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu</title>
+
+<!-- Lexend Font -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        background-color: #20124D;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: 'Lexend', sans-serif;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu-button {
+        background-color: #20124D;
+        color: white;
+        border: 2px solid white;
+        padding: 15px 40px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .menu-button:hover {
+        background-color: white;
+        color: #20124D;
+    }
+
+    iframe {
+        width: 100%;
+        height: 100vh;
+        border: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="menu">
+    <button class="menu-button" onclick="openPlayHere()">Play Here</button>
+    <button class="menu-button" onclick="openGame()">Fullscreen</button>
+</div>
+
+<script>
+    // 🔗 EDIT THIS LINK (for Play Here)
+    const playLink = "https://nfx2devbuilds.surge.sh/Unity%20Games/Slope%20Plus/index.html";
+
+    function openPlayHere() {
+        // Remove menu
+        document.getElementById("menu").remove();
+
+        // Reset body styling so iframe fills screen
+        document.body.style.display = "block";
+
+        // Create iframe
+        var iframe = document.createElement("iframe");
+        iframe.src = playLink;
+
+        document.body.appendChild(iframe);
+    }
+
+    function openGame() {
+        var win = window.open("", "_blank");
+
+        // 🔗 EDIT THIS LINK (for Fullscreen iframe)
+        var url = "https://nfx2devbuilds.surge.sh/Unity%20Games/Slope%20Plus/index.html";
+
+        var iframe = win.document.createElement("iframe");
+        iframe.style.width = "100%";
+        iframe.style.height = "100%";
+        iframe.style.border = "none";
+        iframe.src = url;
+
+        win.document.body.style.margin = "0";
+        win.document.body.appendChild(iframe);
+    }
+</script>
+
+</body>
+</html>
